@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark neon palette inspired by obys.agency */
+    --background: 222 16% 8%;
+    --foreground: 210 40% 96%;
+    --card: 222 16% 10%;
+    --card-foreground: 210 40% 96%;
+    --popover: 222 16% 8%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 286 75% 60%; /* magenta */
+    --primary-foreground: 210 40% 98%;
+    --secondary: 195 85% 55%; /* cyan */
+    --secondary-foreground: 210 40% 98%;
+    --muted: 222 16% 14%;
+    --muted-foreground: 215 20% 70%;
+    --accent: 286 75% 60%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 222 16% 18%;
+    --input: 222 16% 18%;
+    --ring: 286 75% 60%;
+    --radius: 1rem;
+  }
+
+  .dark {
+    --background: 222 20% 6%;
+    --foreground: 210 40% 98%;
+    --card: 222 20% 8%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 20% 6%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 286 75% 60%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 195 85% 55%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 222 20% 12%;
+    --muted-foreground: 215 20% 70%;
+    --accent: 195 85% 55%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 222 20% 18%;
+    --input: 222 20% 18%;
+    --ring: 286 75% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer utilities {
+  .bg-grid-pattern {
+    background-image: 
+      linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border)) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Neon gradient helper */
+  .text-neon {
+    background-image: linear-gradient(90deg, hsl(var(--secondary)) 0%, hsl(var(--primary)) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Marquee animation */
+  .marquee {
+    display: flex;
+    gap: 3rem;
+    white-space: nowrap;
+    will-change: transform;
+    animation: marquee 30s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Simple cursor ring */
+  .cursor-ring {
+    pointer-events: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 28px; height: 28px;
+    border: 2px solid hsl(var(--primary));
+    border-radius: 9999px;
+    transform: translate(-50%, -50%);
+    transition: transform 120ms ease, width 120ms ease, height 120ms ease;
+    z-index: 10000;
+    mix-blend-mode: difference;
+  }
+
+  /* Vertical writing helper (for large wordmark) */
+  .vertical-rl {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+}
+
